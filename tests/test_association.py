@@ -51,7 +51,12 @@ class AssociationTests(unittest.TestCase):
             subprocess.run(args,check=True,capture_output=True)
             before=(target/'result.json').read_bytes()
             self.assertTrue((target/'review.html').is_file())
-            self.assertNotEqual(subprocess.run(args,capture_output=True).returncode,0)
+            before = (target/'result.json').read_bytes()
+            retry = subprocess.run(args, capture_output=True, text=True)
+            self.assertEqual(retry.returncode, 2)
+            self.assertIn('Choose a new directory', retry.stderr)
+            self.assertNotIn('Traceback', retry.stderr)
+            self.assertEqual(before, (target/'result.json').read_bytes())
             self.assertEqual(before,(target/'result.json').read_bytes())
 
 if __name__ == '__main__': unittest.main()
