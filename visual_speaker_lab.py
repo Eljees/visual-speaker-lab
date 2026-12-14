@@ -93,7 +93,10 @@ def main():
     args = parser.parse_args()
     turns, cues = fixture()
     rows = associate(turns, cues)
-    args.output.mkdir(parents=True, exist_ok=False)
+    try:
+        args.output.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        parser.error('output already exists. Choose a new directory with --output')
     data = dict(schema='synthetic-endpoint-demo-v1', source='authored-fixture', turns=turns, cues=cues, results=rows)
     (args.output/'result.json').write_text(json.dumps(data, indent=2, allow_nan=False)+'\n', encoding='utf-8')
     (args.output/'review.html').write_text(report(rows), encoding='utf-8')
