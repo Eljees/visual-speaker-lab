@@ -18,9 +18,9 @@ Open `demo-output/review.html` in a browser. `result.json` contains the authored
 inputs and results. Use a new output directory each run; existing output is refused.
 There are no packages, accounts, credentials, models, downloads or network calls.
 
-The six authored turns illustrate two clear endpoint candidates, competing
-endpoints, a missing cue, a layout change and partial cue coverage. No actual
-media is included or analyzed. A candidate endpoint is not a person: a room tile
+The [six-turn walkthrough](docs/EXAMPLE.md) explains why two turns have
+candidate endpoints and four stay unknown. No actual media is included
+or analyzed. A candidate endpoint is not a person: a room tile
 can contain several people, and visual activity can disagree with audible speech.
 
 ## What a future workflow could do
